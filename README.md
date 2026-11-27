@@ -106,11 +106,30 @@ Los commits también sirven como evidencia de que el trabajo es propio. Solo cue
 
 ## 📬 Cómo entregar
 
-**Antes de la hora límite**:
+**Antes de la hora límite**, abran el Pull Request de una de estas dos formas.
 
-1. Hagan el último `git push` desde el Codespace.
+**Opción A: desde la terminal del Codespace.** Cambien `<nombre>` y `<lenguaje>` y corran:
+
+```bash
+git add .
+git commit -m "Entrega final"
+git push
+gh pr create --repo DeiberD/mini-hackathon-poo --base main --head "$GITHUB_USER:main" --title "Equipo <nombre> - <lenguaje>" --body "Entrega del equipo <nombre>. Ver ENTREGA.md."
+```
+
+Si `git commit` responde *"nothing to commit"*, no pasa nada: ya estaba todo guardado. Al final, `gh pr create` muestra el enlace del Pull Request. Para verlo en el navegador:
+
+```bash
+gh pr view --repo DeiberD/mini-hackathon-poo --web
+```
+
+**Opción B: desde la página web.**
+
+1. Hagan el último `git push` desde el Codespace (o **Sync Changes** en el panel Source Control).
 2. En la página de **su fork** en GitHub, pulsen **Contribute → Open pull request** → **Create pull request**.
 3. Pongan como título `Equipo <nombre> - <lenguaje>`.
+
+Si ya abrieron el Pull Request y después hacen más commits (antes de la hora límite), basta con hacer `git push`: el Pull Request se actualiza solo. No abran uno nuevo.
 
 No necesitan ser colaboradores de este repositorio: cualquier cuenta de GitHub puede abrir un Pull Request desde su fork.
 

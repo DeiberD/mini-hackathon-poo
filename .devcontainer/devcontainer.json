@@ -16,7 +16,9 @@
       "jdkDistro": "tem",
       "installMaven": false,
       "installGradle": false
-    }
+    },
+    // GitHub CLI (gh), para abrir el Pull Request desde la terminal
+    "ghcr.io/devcontainers/features/github-cli:1": {}
   },
 
   "hostRequirements": {
