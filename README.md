@@ -15,6 +15,7 @@ Reto: **Parqueadero UN**. En equipos de 2 personas, construyan en 100 minutos la
 ├── .devcontainer/              ← configuración del Codespace (no modificar)
 ├── .vscode/tasks.json          ← tareas para correr los tests
 ├── README.md                   ← este archivo
+├── COMO_ENTREGAR.md            ← instrucciones exactas de la entrega
 ├── ENTREGA.md                  ← plantilla que deben llenar al entregar
 ├── docs/
 │   ├── Enunciado_Mini-Hackathon.docx
@@ -106,45 +107,16 @@ Los commits también sirven como evidencia de que el trabajo es propio. Solo cue
 
 ## 📬 Cómo entregar
 
-**Antes de la hora límite**, abran el Pull Request de una de estas dos formas.
+👉 **Las instrucciones exactas, paso a paso, están en [`COMO_ENTREGAR.md`](COMO_ENTREGAR.md).** Léanlas antes de empezar.
 
-**Opción A: desde la terminal del Codespace.** Cambien `<nombre>` y `<lenguaje>` y corran:
+En resumen, antes de la hora límite:
 
-```bash
-git add .
-git commit -m "Entrega final"
-git push
-gh pr create --repo DeiberD/mini-hackathon-poo --base main --head "$GITHUB_USER:main" --title "Equipo <nombre> - <lenguaje>" --body "Entrega del equipo <nombre>. Ver ENTREGA.md."
-```
+1. Suben el diagrama de clases a `docs/diagrama.png` y llenan [`ENTREGA.md`](ENTREGA.md).
+2. Hacen `git add .`, `git commit` y `git push` desde el Codespace.
+3. Abren **un** Pull Request desde su fork hacia este repositorio con el título `Equipo <nombre> - <lenguaje>`.
+4. Verifican en la pestaña **Files changed** del Pull Request que esté todo.
 
-Si `git commit` responde *"nothing to commit"*, no pasa nada: ya estaba todo guardado. Al final, `gh pr create` muestra el enlace del Pull Request. Para verlo en el navegador:
-
-```bash
-gh pr view --repo DeiberD/mini-hackathon-poo --web
-```
-
-**Opción B: desde la página web.**
-
-1. Hagan el último `git push` desde el Codespace (o **Sync Changes** en el panel Source Control).
-2. En la página de **su fork** en GitHub, pulsen **Contribute → Open pull request** → **Create pull request**.
-3. Pongan como título `Equipo <nombre> - <lenguaje>`.
-
-Si ya abrieron el Pull Request y después hacen más commits (antes de la hora límite), basta con hacer `git push`: el Pull Request se actualiza solo. No abran uno nuevo.
-
-No necesitan ser colaboradores de este repositorio: cualquier cuenta de GitHub puede abrir un Pull Request desde su fork.
-
-El Pull Request debe incluir:
-
-- El **código** de la solución en la carpeta del lenguaje elegido.
-- Un **diagrama de clases** simple en `docs/diagrama.png` (también sirve `.jpg` o `.pdf`; puede ser una foto de un diagrama hecho a mano). Para subirlo al Codespace, arrastren el archivo desde su computador a la carpeta `docs/` en el explorador de VS Code.
-- El archivo [`ENTREGA.md`](ENTREGA.md) lleno con los datos del equipo y la explicación del diseño.
-
-No hagan merge: los jurados revisan cada Pull Request por separado y notificarán a los ganadores por correo electrónico.
-
-### Al terminar
-
-- Detengan el Codespace: en [github.com/codespaces](https://github.com/codespaces), menú **⋯** del Codespace → **Stop codespace** (o **Delete** si ya no lo van a usar). Así no gastan la cuota gratuita de su cuenta.
-- **Cierren su sesión de GitHub** en el navegador del computador de la sala.
+No necesitan ser colaboradores de este repositorio, y no deben hacer merge. Al terminar, detengan el Codespace y cierren su sesión de GitHub.
 
 ---
 
