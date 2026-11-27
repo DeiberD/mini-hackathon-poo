@@ -1,0 +1,85 @@
+// Entorno de la competencia para GitHub Codespaces.
+// Trae Python 3.12, Java 17 (Temurin) y g++ (C++17), las extensiones necesarias
+// y las funciones de IA de VS Code desactivadas.
+{
+  "name": "Mini-Hackathon POO",
+  "image": "mcr.microsoft.com/devcontainers/cpp:1-ubuntu24.04",
+
+  "features": {
+    // Ubuntu 24.04 trae Python 3.12
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "os-provided",
+      "installTools": false
+    },
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "17",
+      "jdkDistro": "tem",
+      "installMaven": false,
+      "installGradle": false
+    }
+  },
+
+  "hostRequirements": {
+    "cpus": 2
+  },
+
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+
+  "customizations": {
+    "codespaces": {
+      "openFiles": ["README.md"]
+    },
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "redhat.java",
+        "vscjava.vscode-java-debug",
+        "ms-vscode.cpptools",
+        // El signo "-" evita que estas extensiones de IA se instalen por defecto
+        "-GitHub.copilot",
+        "-GitHub.copilot-chat",
+        "-VisualStudioExptTeam.vscodeintellicode"
+      ],
+      "settings": {
+        // ---------- IA desactivada (reglamento de la competencia) ----------
+        "chat.disableAIFeatures": true,
+        "chat.agent.enabled": false,
+        "chat.commandCenter.enabled": false,
+        "github.copilot.enable": { "*": false },
+        "github.copilot.nextEditSuggestions.enabled": false,
+        "editor.inlineSuggest.enabled": false,
+        "C_Cpp.copilotHover": "disabled",
+
+        // ---------- General ----------
+        "extensions.ignoreRecommendations": true,
+        "redhat.telemetry.enabled": false,
+        "workbench.startupEditor": "none",
+        "files.exclude": {
+          "**/__pycache__": true,
+          "java/out": true,
+          "java/bin": true
+        },
+
+        // ---------- Python ----------
+        "python.defaultInterpreterPath": "/usr/bin/python3",
+        "python.testing.unittestEnabled": true,
+        "python.testing.pytestEnabled": false,
+        "python.testing.cwd": "${workspaceFolder}/python",
+        "python.testing.unittestArgs": ["-v", "-s", "./tests", "-p", "test_*.py"],
+
+        // ---------- Java ----------
+        "java.project.sourcePaths": ["java/src", "java/tests"],
+        "java.project.outputPath": "java/bin",
+        "java.configuration.updateBuildConfiguration": "automatic",
+
+        // ---------- C++ ----------
+        "C_Cpp.default.compilerPath": "/usr/bin/g++",
+        "C_Cpp.default.cppStandard": "c++17",
+        "C_Cpp.default.includePath": [
+          "${workspaceFolder}/cpp/include",
+          "${workspaceFolder}/cpp/tests"
+        ]
+      }
+    }
+  }
+}

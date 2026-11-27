@@ -12,6 +12,8 @@ Reto: **Parqueadero UN**. En equipos de 2 personas, construyan en 100 minutos la
 
 ```
 .
+├── .devcontainer/              ← configuración del Codespace (no modificar)
+├── .vscode/tasks.json          ← tareas para correr los tests
 ├── README.md                   ← este archivo
 ├── ENTREGA.md                  ← plantilla que deben llenar al entregar
 ├── docs/
@@ -47,76 +49,98 @@ Si cambian una firma, los tests no compilan o fallan, y esa responsabilidad es d
 
 ---
 
-## Cómo participar y entregar
+## 🚀 Cómo empezar: GitHub Codespaces
 
-1. **Al empezar:** un integrante hace **fork** de este repositorio (botón *Fork* arriba a la derecha) y agrega a su compañero como colaborador (*Settings → Collaborators*).
-2. Ambos clonan el fork:
-   ```bash
-   git clone https://github.com/<usuario>/mini-hackathon-poo.git
-   ```
-3. Trabajen en la carpeta de su lenguaje y hagan **commits frecuentes**:
-   ```bash
-   git add .
-   git commit -m "Nivel 1: ingreso y salida"
-   git push
-   ```
-4. **Antes de la hora límite**, abran un **Pull Request** desde su fork hacia este repositorio con el título `Equipo <nombre> - <lenguaje>`.
+La competencia se hace en **GitHub Codespaces**: un VS Code en el navegador que ya trae todo instalado (Python 3.12, Java 17, g++ con C++17 y las extensiones de cada lenguaje). **No hay que instalar nada en el computador**, solo se necesita un navegador y una cuenta de GitHub.
 
-El Pull Request debe incluir:
+Cada equipo trabaja en un solo computador, así que basta con que **un integrante** haga estos pasos con su cuenta:
 
-- El **código** de la solución en la carpeta del lenguaje elegido.
-- Un **diagrama de clases** simple en `docs/diagrama.png` (también sirve `.jpg` o `.pdf`; puede ser una foto de un diagrama hecho a mano).
-- El archivo [`ENTREGA.md`](ENTREGA.md) lleno con los datos del equipo y la explicación del diseño.
+1. Inicien sesión en [github.com](https://github.com).
+2. **Hagan fork** de este repositorio: botón **Fork** (arriba a la derecha) → **Create fork**. Así quedan con una copia propia en su cuenta.
+3. En **su fork**, abran el Codespace: botón verde **Code** → pestaña **Codespaces** → **Create codespace on main**.
+4. Esperen 2 o 3 minutos mientras se prepara el entorno. Cuando termine, en la terminal aparece *"Entorno del Mini-Hackathon POO listo"* con las versiones instaladas.
 
-Solo cuentan los commits hechos antes de la hora límite. No hagan merge: los jurados revisan cada Pull Request por separado y notificarán a los ganadores por correo electrónico.
+¡Listo! Ya pueden programar en la carpeta de su lenguaje.
 
----
+> ⚠️ El Codespace viene con las funciones de IA de VS Code **desactivadas**. Activar Copilot o cualquier otra herramienta de IA es causa de **descalificación inmediata**.
 
-## Cómo correr los tests públicos
+### Correr los tests públicos
+
+En el menú de VS Code: **Terminal → Run Task…** (o *Ejecutar tarea…*) y elijan **Tests públicos: Python**, **Tests públicos: Java** o **Tests públicos: C++**.
+
+También pueden correrlos a mano en la terminal del Codespace:
+
+```bash
+# Python
+cd python && python -m unittest discover -s tests -v
+
+# Java
+cd java && javac -d out src/*.java tests/*.java && java -cp out PruebasPublicas
+
+# C++
+cd cpp && g++ -std=c++17 -Iinclude -Itests src/*.cpp tests/pruebas_publicas.cpp -o pruebas && ./pruebas
+```
 
 Al principio **todos los tests fallan**: es normal, porque la plantilla no tiene nada implementado. A medida que implementen cada nivel, irán pasando.
 
 > ⚠️ Estos son solo unos pocos tests de ejemplo. Los jurados correrán además **tests ocultos** con casos borde de las reglas del enunciado. Que pasen todos los públicos no garantiza que pasen los ocultos.
 
-### 🐍 Python
-
-Desde la carpeta `python/`:
-
-```bash
-cd python
-python -m unittest discover -s tests -v
-```
-
-En macOS o Linux puede que el comando sea `python3` en lugar de `python`.
-
-### ☕ Java
-
-Desde la carpeta `java/`:
-
-```bash
-cd java
-javac -d out src/*.java tests/*.java
-java -cp out PruebasPublicas
-```
-
-En Windows (cmd o PowerShell) funcionan los mismos comandos; si su terminal no reconoce `src/*.java`, usen `src\*.java tests\*.java`.
-
-### ⚙️ C++
-
-Desde la carpeta `cpp/`:
-
-```bash
-cd cpp
-g++ -std=c++17 -Iinclude -Itests src/*.cpp tests/pruebas_publicas.cpp -o pruebas
-./pruebas
-```
-
-En Windows el ejecutable se llama `pruebas.exe` y se corre con `.\pruebas.exe`.
-
-### Cómo leer el resultado
+**Cómo leer el resultado:**
 
 - **Python:** al final aparece `OK` si todo pasó, o `FAILED (failures=…, errors=…)` con el detalle de cada test que falló.
 - **Java y C++:** cada prueba aparece como `OK`, `FALLA` (el resultado no es el esperado) o `ERROR` (se lanzó una excepción inesperada, por ejemplo un `TODO` sin implementar). Al final aparece `Resultado: X de Y pruebas aprobadas`.
+
+### Guardar el trabajo (commits)
+
+Dentro del Codespace, Git ya está conectado a su fork. Hagan **commits frecuentes**, desde el panel **Source Control** (ícono de ramas a la izquierda: escriben el mensaje, **Commit** y luego **Sync Changes**) o desde la terminal:
+
+```bash
+git add .
+git commit -m "Nivel 1: ingreso y salida"
+git push
+```
+
+Los commits también sirven como evidencia de que el trabajo es propio. Solo cuentan los commits hechos antes de la hora límite.
+
+---
+
+## 📬 Cómo entregar
+
+**Antes de la hora límite**:
+
+1. Hagan el último `git push` desde el Codespace.
+2. En la página de **su fork** en GitHub, pulsen **Contribute → Open pull request** → **Create pull request**.
+3. Pongan como título `Equipo <nombre> - <lenguaje>`.
+
+No necesitan ser colaboradores de este repositorio: cualquier cuenta de GitHub puede abrir un Pull Request desde su fork.
+
+El Pull Request debe incluir:
+
+- El **código** de la solución en la carpeta del lenguaje elegido.
+- Un **diagrama de clases** simple en `docs/diagrama.png` (también sirve `.jpg` o `.pdf`; puede ser una foto de un diagrama hecho a mano). Para subirlo al Codespace, arrastren el archivo desde su computador a la carpeta `docs/` en el explorador de VS Code.
+- El archivo [`ENTREGA.md`](ENTREGA.md) lleno con los datos del equipo y la explicación del diseño.
+
+No hagan merge: los jurados revisan cada Pull Request por separado y notificarán a los ganadores por correo electrónico.
+
+### Al terminar
+
+- Detengan el Codespace: en [github.com/codespaces](https://github.com/codespaces), menú **⋯** del Codespace → **Stop codespace** (o **Delete** si ya no lo van a usar). Así no gastan la cuota gratuita de su cuenta.
+- **Cierren su sesión de GitHub** en el navegador del computador de la sala.
+
+---
+
+## 💻 Alternativa: trabajar en el computador local
+
+Solo si el Codespace no funciona. Necesitan Git y, según su lenguaje, Python 3.10+, un JDK 17+ o g++ con C++17 instalados y en el PATH. Clonen su fork:
+
+```bash
+git clone https://github.com/<usuario>/mini-hackathon-poo.git
+```
+
+Y corran los tests con los mismos comandos de arriba, desde la carpeta de su lenguaje. En Windows:
+
+- En Python, si `python` abre la Microsoft Store, desactiven los *alias de ejecución de aplicaciones* de Python en la configuración de Windows.
+- En C++, el ejecutable se llama `pruebas.exe` y se corre con `.\pruebas.exe`.
 
 ---
 
@@ -145,6 +169,8 @@ Estadías de 10 minutos o menos no pagan. Los detalles, el orden de las validaci
 | Documentación del diseño (diagrama + `ENTREGA.md`) | 25 % |
 
 ## Preguntas frecuentes
+
+**El Codespace no abre o se queda cargando:** recarguen la página. Si sigue sin funcionar, avísenle a la organización y usen la alternativa local.
 
 **`ModuleNotFoundError: No module named 'parqueadero'` (Python):** están corriendo el comando fuera de la carpeta `python/`. Entren a ella con `cd python` y vuelvan a intentarlo.
 

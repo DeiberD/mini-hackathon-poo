@@ -1,0 +1,33 @@
+{
+  // Tareas para correr los tests públicos: Terminal > Run Task... (Ejecutar tarea...)
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Tests públicos: Python",
+      "type": "shell",
+      "command": "python -m unittest discover -s tests -v",
+      "options": { "cwd": "${workspaceFolder}/python" },
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Tests públicos: Java",
+      "type": "shell",
+      "command": "rm -rf out && javac -d out src/*.java tests/*.java && java -cp out PruebasPublicas",
+      "options": { "cwd": "${workspaceFolder}/java" },
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Tests públicos: C++",
+      "type": "shell",
+      "command": "g++ -std=c++17 -Wall -Iinclude -Itests src/*.cpp tests/pruebas_publicas.cpp -o pruebas && ./pruebas",
+      "options": { "cwd": "${workspaceFolder}/cpp" },
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    }
+  ]
+}
