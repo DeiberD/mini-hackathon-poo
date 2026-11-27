@@ -1,0 +1,12 @@
+# Compilados y archivos temporales
+__pycache__/
+*.pyc
+java/out/
+*.class
+cpp/pruebas
+cpp/*.exe
+cpp/*.o
+.vscode/
+.idea/
+.DS_Store
+~$*
